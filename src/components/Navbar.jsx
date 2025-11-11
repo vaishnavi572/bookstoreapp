@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Login from "./Login";
-
+import { useAuth } from "../context/Authprovider.jsx";
+import Logout from "./Logout.jsx";
 export default function Navbar() {
+   const[authuser,setAuthuser]=useAuth()
   const [sticky, setSticky] = useState(false);
   const[theme,setTheme]=useState(localStorage.getItem('theme')?localStorage.getItem('theme'):"light")
  const element=document.documentElement
@@ -142,14 +144,15 @@ export default function Navbar() {
                 </svg>
               </label>
             </div>
-
-            {/* login button */}
+            {
+              authuser?(<Logout/>):(
             <div>
               <a className="bg-black text-white px-3 py-2 rounded-md hover:bg-slate-800 duration-100 cursor-pointer" onClick={()=>document.getElementById('my_modal_3').showModal()}>
                 Login
               </a>
               <Login/>
             </div>
+  )}
           </div>
         </div>
       </div>

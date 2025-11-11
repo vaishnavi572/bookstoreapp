@@ -1,5 +1,4 @@
-import book2 from './assets/book2.png';
-
+// List.jsx
 const list = [
   {
     id: 1,
@@ -7,7 +6,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 0,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 2,
@@ -15,7 +14,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 20,
     category: "Entertainment",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 3,
@@ -23,7 +22,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 20,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 4,
@@ -31,7 +30,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 0,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 5,
@@ -39,7 +38,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 200,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 6,
@@ -47,7 +46,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 0,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 7,
@@ -55,7 +54,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 0,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 8,
@@ -63,7 +62,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 0,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 9,
@@ -71,7 +70,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 0,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 10,
@@ -79,7 +78,7 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 0,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
   {
     id: 11,
@@ -87,8 +86,9 @@ const list = [
     title: "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
     price: 0,
     category: "Free",
-    image: book2,
+    image: "book2.png",
   },
 ];
 
 export default list;
+

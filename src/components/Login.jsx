@@ -1,27 +1,64 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
+import axios from 'axios'
+import toast from 'react-hot-toast'
 
 function Login() {
   const { register, handleSubmit, formState: { errors } } = useForm()
 
-  const onSubmit = (data) => {
-    console.log(data)
+  
+    const onSubmit = async(data) => {
+    const userinfo={
+      email:data.email,
+      password:data.password,
+    }
+    await axios.post('http://localhost:3300/user/login',userinfo)
+    .then((res)=>{
+    console.log(res.data)
+    if(res.data){
+      toast.success('loggedin Successfully');
+       document.getElementById('my_modal_3').close();
+      setTimeout(()=>{
+        window.location.reload()
+        localStorage.setItem('users',JSON.stringify(res.data.user))
+          
+      },1000)
+      
+      
+    }
+    
+    })
+  .catch((err)=>{
+   if(err.response){
+    console.log(err)
+    toast.error("error:"+err.response.data.message);
+    setTimeout(() => {
+      
+    }, 2000);
+   }
+
+  })
+    
   }
+  
 
   return (
     <div className='dark:bg-slate-900 dark:text-white'>
       <dialog id="my_modal_3" className="modal">
         <div className="modal-box">
           <form onSubmit={handleSubmit(onSubmit)}>
-            <Link to='/'>
-              <button
-                type='button'
-                className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 dark:bg-slate-900 dark:text-white"
-              >
-                ✕
-              </button>
-            </Link>
+           <button
+  type="button"
+  onClick={() => {
+    document.getElementById('my_modal_3').close(); // closes the dialog
+    window.location.href = '/'; // navigates to home
+  }}
+  className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 dark:bg-slate-900 dark:text-white"
+>
+  ✕
+</button>
+
 
             <h3 className="font-bold text-lg mb-4 dark:bg-slate-900 dark:text-white">Login</h3>
 

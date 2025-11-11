@@ -1,9 +1,25 @@
 import React from 'react'
-import list from '../List'
 import Cards from './Cards'
 import {Link} from 'react-router-dom'
+import { useState } from 'react'
+import { useEffect } from 'react'
+import axios from 'axios'
 
 function Course() {
+  const[book,setBook]=useState([])
+  useEffect(()=>{
+    const getBook=async()=>{
+      try{
+       const res=await axios.get('http://localhost:3300/book')
+       console.log(res.data)
+       setBook(res.data)
+      }
+      catch(err){
+        console.log(err)
+      }
+    }
+        getBook()
+  },[])
   return (
     <>
     <div className='max-w-screen-2xl container mx-auto md:px-20 px-4 dark:bg-slate-900 dark:text-white '>
@@ -15,7 +31,7 @@ function Course() {
       </div>
       <div className='mt-12 grid grid-cols-1 md:grid-cols-4 gap-8'>
         {
-          list.map((item)=>( <Cards key={item.id} item={item}/>))
+          book.map((item)=>( <Cards key={item.id} item={item}/>))
          
         }
       </div>

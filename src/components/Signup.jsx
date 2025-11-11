@@ -1,12 +1,39 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, replace, useLocation, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
+import axios from 'axios'
+import toast from 'react-hot-toast'
 
 function Signup() {
+  const location=useLocation()
+  const navigate=useNavigate()
+  const from=location.state?.from?.pathname||'/'
   const { register, handleSubmit, formState: { errors } } = useForm()
   
-  const onSubmit = (data) => {
-    console.log(data)
+  const onSubmit = async(data) => {
+    const userinfo={
+      fullName:data.fullName,
+      email:data.email,
+      password:data.password,
+    }
+    await axios.post('http://localhost:3300/user/signup',userinfo)
+    .then((res)=>{
+    console.log(res.data)
+    if(res.data){
+      toast.success('signup succussfully');
+      navigate(from,{replace:true})
+      
+    }
+    localStorage.setItem('users',JSON.stringify(res.data.user))
+    })
+  .catch((err)=>{
+   if(err.response){
+    console.log(err)
+    toast.error('error:user already exist');
+   }
+
+  })
+    
   }
 
   return (
@@ -35,9 +62,9 @@ function Signup() {
                 type='text'
                 placeholder='Enter Your Full Name'
                 className='w-80 px-3 py-1 border rounded-md outline-none'
-                {...register("name", { required: true })}
+                {...register("fullName", { required: true })}
               />
-              {errors.name && <p className='text-red-500 text-sm'>Name is required</p>}
+              {errors.fullName && <p className='text-red-500 text-sm'>Name is required</p>}
             </div>
 
             {/* Email */}

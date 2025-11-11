@@ -30,7 +30,7 @@ export default function Banner() {
 </div>
 </div>
  <button className="bg-pink-500 mt-6 text-white font-semibold px-4 py-2 rounded-lg hover:bg-pink-600 transition-all">
-  Secondary
+  Get Started
 </button>
   </div>
         <div className='order-1 w-full md:w-1/2'>
